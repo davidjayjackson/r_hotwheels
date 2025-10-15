@@ -18,7 +18,8 @@ autos <- read_csv('./automobiles.csv') |> clean_names()
 autos$origin <- as.factor(autos$origin)
 autos$build_year <- as.factor(autos$build_year)
 autos$cylinders <- as.factor(autos$cylinders)
-# autos$weight <- as.factor(autos$weight)
+autos$weight <- round(autos$weight,1)
+autos$fuel_efficiency <- round(autos$fuel_efficiency,1)
 summary(autos)
 ```
 ## Auto by Cyclinders
@@ -35,10 +36,24 @@ autos |>
   ) +
   theme(axis.text.y = element_blank()) # hides y-axis labels
 ```
-## Histogram of Car Weight
+## Histogram of Car Weight and Cylinders
 
 ```{r}
 ggplot(autos) + geom_histogram(aes(x=weight))
+```
+
+```{r Cylinder Count}
+autos |>
+  count(cylinders, sort = TRUE) |>
+  ggplot(aes(x = reorder(cylinders, n), y = n, fill = cylinders)) +
+  geom_col(show.legend = TRUE) +
+  coord_flip() +
+  labs(
+    title = "Cylinder Count Distribution",
+    x = "Number of Cylinder",
+    y = NULL
+  ) +
+ theme(axis.text.y = element_blank()) # hides y-axis labels
 ```
 
 ## Plot of Horsepower vs fuel_efficiency
