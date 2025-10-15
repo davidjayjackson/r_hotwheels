@@ -1,0 +1,16 @@
+---
+title: "Mtcars: New and Improved"
+format: html
+---
+
+### Load Libraries
+```{r}
+library(tidyverse)
+library(janitor)
+```
+
+### Summary Data
+```{r}
+cars <- read_csv("./mtcars.csv") |> clean_names()
+str(cars)
+```

@@ -1,0 +1,51 @@
+---
+title: "Classic Cars"
+format: html # pdf, Word Doc, Slide Shows and Dashboard
+toc: true
+---
+## Load Library
+
+```{r Libaries,echo=FALSE,messages=FALSE}
+library(tidyverse)
+library(janitor)
+library(plotly)
+```
+
+## Load Data
+
+```{r Summarize}
+autos <- read_csv('./automobiles.csv') |> clean_names()
+autos$origin <- as.factor(autos$origin)
+autos$build_year <- as.factor(autos$build_year)
+autos$cylinders <- as.factor(autos$cylinders)
+# autos$weight <- as.factor(autos$weight)
+summary(autos)
+```
+## Auto by Cyclinders
+```{r Begin EDA}
+autos |>
+  count(origin, sort = TRUE) |>
+  ggplot(aes(x = reorder(origin, n), y = n, fill = origin)) +
+  geom_col(show.legend = TRUE) +
+  coord_flip() +
+  labs(
+    title = "Count by Country of Origin",
+    x = "Country of Origin",
+    y = NULL
+  ) +
+  theme(axis.text.y = element_blank()) # hides y-axis labels
+```
+## Histogram of Car Weight
+
+```{r}
+ggplot(autos) + geom_histogram(aes(x=weight))
+```
+
+## Plot of Horsepower vs fuel_efficiency
+
+```{r HP vs fuel}
+hp_lbs <- ggplot(autos) + 
+geom_point(aes(x=horsepower,y=fuel_efficiency,group=weight, size=weight,fill=weight)) +
+geom_smooth(aes(x=horsepower,y=fuel_efficiency))
+ggplotly(hp_lbs)
+```
